@@ -1,0 +1,88 @@
+﻿<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+    <title>ReadMe</title>
+    <meta http-equiv="content-type" content="text/html; charset=utf-8" />
+    <link rel="stylesheet" type="text/css" href="styles.css" />
+</head>
+<body>
+    <h1>Papouch TME network thermometer<br />
+        communication library and sample</h1>
+    <h2>Introduction</h2>
+    <p>
+        This C# application contains classes <strong>PapouchSensorTmeHttp</strong> and <strong>PapouchSensorTmeTcp</strong>, which may be used in your applications to read data from the "TME" digital thermometer.</p>
+    <p>
+        Microsoft .NET Framework 2.0 is required for running this application. Microsoft Visual Studio 2005 or Microsoft Visual C# Express is required to open the sample project and to compile the application.</p>
+    <ul>
+        <li><a href="http://www.papouch.com/shop/scripts/_detail.asp?katcislo=0201">Information about Papouch TME thermometer</a></li>
+        <li>Download <a href="http://msdn.microsoft.com/vstudio/express/visualcsharp/">Microsoft Visual C# Express Edition</a> for free</li>
+    </ul>
+    <h2>Usage of the <strong>PapouchSensorTmeHttp</strong> class</h2>
+    <p>
+        Constructor of this class takes single argument, which is URL of thermometer's XML file (which is <em>http://</em>host<em>/tme.xml</em>). Then call the <em>ReadSample</em> method to get current temperature in degrees of Celsius. The following code demonstrates the usage:
+    </p>
+    <div style="font-size: 10pt; background: white; color: black; font-family: 'Courier New', monospace">
+        <p style="margin: 0px">
+            <span style="color: teal">PapouchSensorTmeHttp</span> sensor = <span style="color: blue">new</span> <span style="color: teal">PapouchSensorTmeHttp</span>(<span style="color: maroon">"http://192.168.168.3/tme.xml"</span>);</p>
+        <p style="margin: 0px">
+            <span style="color: blue">try</span> {</p>
+        <p style="margin: 0px">
+            &nbsp; &nbsp; <span style="color: blue">float</span> t = sensor.ReadSample();</p>
+        <p style="margin: 0px">
+            &nbsp; &nbsp; <span style="color: teal">MessageBox</span>.Show(<span style="color: blue">string</span>.Format(<span style="color: maroon">"Temperature is {0:N1} °C"</span>, t), <span style="color: maroon">"Result"</span>, <span style="color: teal">MessageBoxButtons</span>.OK, <span style="color: teal">MessageBoxIcon</span>.Information);</p>
+        <p style="margin: 0px">
+            }</p>
+        <p style="margin: 0px">
+            <span style="color: blue">catch</span> (<span style="color: teal">Exception</span> ex) {</p>
+        <p style="margin: 0px">
+            &nbsp; &nbsp; <span style="color: teal">MessageBox</span>.Show(ex.Message, <span style="color: maroon">"Error"</span>, <span style="color: teal">MessageBoxButtons</span>.OK, <span style="color: teal">MessageBoxIcon</span>.Warning);</p>
+        <p style="margin: 0px">
+            }</p>
+    </div>
+    <!--EndFragment-->
+    <h2>Download sample</h2>
+    <p>
+    <ul>
+        <li>Build and source: <a href="tme-example.net.zip">tme-example.net.zip</a></li>
+    </ul>
+    </p>
+    <h2>Usage of the <strong>PapouchSensorTmeTcp</strong> class</h2>
+    <p>
+        This class reads values from TME thermometer using its own proprietal protocol based on direct TCP thermometer. Usage is similar to the above, only constructor takes two arguments:</p>
+    <ul>
+        <li><em>host</em> is host name or IP adress of the thermometer.</li>
+        <li><em>port</em> is TCP port number. If omitted, default value of 10001 is used.</li>
+    </ul>
+    <h2>Contacts</h2>
+    <p>
+        Manufacturer of the TME sensor is <strong>Papouch, s. r. o.</strong></p>
+    <ul>
+        <li>Web site: <a href="http://www.papouch.com/">http://www.papouch.com/</a></li>
+        <li>E-mail: <a href="mailto:papouch@papouch.com">papouch@papouch.com</a></li>
+    </ul>
+    <p>
+        Author of this sample is <strong>Michal Altair Valasek</strong> from <strong>Altairis, s. r. o.</strong></p>
+    <ul>
+        <li>Web site: <a href="http://www.altairis.cz/">http://www.altairis.cz/</a></li>
+        <li>E-mail: <a href="mailto:support@altairis.cz">support@altairis.cz</a></li>
+    </ul>
+    <h3>Licensing</h3>
+    <p>
+        <em>
+        Copyright © Michal Altair Valasek - Altairis, 2006<br />
+        This program is free software licensed under terms of the BSD license.</em></p>
+    <p>
+        Redistribution and use in source and binary forms, with or without modification, are permitted provided that the following conditions are met:</p>
+    <ul>
+        <li>Redistributions of source code must retain the above copyright notice, this list of conditions and the following disclaimer. </li>
+        <li>Redistributions in binary form must reproduce the above copyright notice, this list of conditions and the following disclaimer in the documentation and/or other materials provided with the distribution. </li>
+        <li>Neither the name of the author nor the names of its contributors may be used to endorse or promote products derived from this software without specific prior written permission. </li>
+    </ul>
+    <p>
+        THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT OWNER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.</p>
+    <div id="copyright">
+        Copyright © <a href="http://www.rider.cz/">Michal Altair Valasek</a> - <a href="http://www.altairis.cz/">Altairis</a>, 2006
+    </div>
+
+</body>
+</html>
